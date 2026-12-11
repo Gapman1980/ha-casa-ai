@@ -1,0 +1,296 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Le chiavi dell'AI",
+        "description": "Serve **almeno una chiave**: è l'unica cosa obbligatoria. Con più chiavi, se un'AI è occupata risponde subito la successiva.\n\nLe chiavi restano nel tuo Home Assistant.",
+        "data": {
+          "gemini_key": "Chiave Google Gemini (consigliata, gratis)",
+          "groq_key": "Chiave Groq (facoltativa, gratis)",
+          "openrouter_key": "Chiave OpenRouter (facoltativa, gratis)",
+          "custom_url": "Server personale: indirizzo (facoltativo)",
+          "custom_key": "Server personale: chiave",
+          "custom_model": "Server personale: modello"
+        },
+        "data_description": {
+          "gemini_key": "Si crea in un minuto con un account Google: [apri AI Studio]({gemini_url}). Con questa sola chiave funzionano chat, ascolto e voce.",
+          "groq_key": "Di riserva, molto veloce: [prendi la chiave]({groq_url}).",
+          "openrouter_key": "Di riserva, usa solo i modelli gratuiti: [prendi la chiave]({openrouter_url}).",
+          "custom_url": "Per Ollama, LM Studio, OpenAI, Mistral... Indirizzo compatibile OpenAI che di solito finisce con /v1. Esempio: {example_url}",
+          "custom_model": "Esempio: qwen3:8b. Deve saper usare gli strumenti (tools)."
+        }
+      },
+      "house": {
+        "title": "La tua casa",
+        "description": "Qui decidi come si comporta. Puoi lasciare vuoto e cambiare tutto dopo, quando vuoi, da **Opzioni**.",
+        "data": {
+          "assistant_name": "Nome dell'assistente",
+          "persona": "Carattere",
+          "people": "Chi vive in casa",
+          "rules": "Regole della casa"
+        },
+        "data_description": {
+          "assistant_name": "È anche il nome nella barra laterale.",
+          "persona": "Esempio: simpatica e gentile, dai del tu, risposte molto brevi.",
+          "people": "Una persona per riga. Esempio: Anna, la mamma. Se il nome è uguale a quello dell'utente di Home Assistant, sa chi le sta parlando.",
+          "rules": "Una regola per riga. Esempi: \"Di notte non accendere le luci oltre il 30%\" · \"Quando dico buonanotte spegni tutte le luci e chiudi le tapparelle\" · \"Il consumo della casa è sensor.consumo_casa\"."
+        }
+      },
+      "devices": {
+        "title": "Dispositivi",
+        "description": "Scegli cosa può vedere e comandare. Queste regole le fa rispettare il programma: l'AI non può aggirarle.\n\nSerrature, cancelli, garage, allarmi, script, pulsanti, forni, caldaie e simili **chiedono sempre conferma**, anche se non li elenchi.",
+        "data": {
+          "access_mode": "Cosa può usare",
+          "areas": "Stanze (solo per \"Scelgo io\")",
+          "include": "Aggiungi queste entità",
+          "exclude": "Nascondi queste entità",
+          "read_only": "Solo lettura",
+          "confirm": "Chiedi sempre conferma",
+          "trusted": "Non chiedere conferma"
+        },
+        "data_description": {
+          "include": "Con \"Scelgo io\" sono visibili solo le stanze e le entità indicate qui.",
+          "exclude": "L'AI non sa nemmeno che esistono.",
+          "read_only": "Può dirti lo stato ma non comandarle.",
+          "confirm": "In più rispetto a quelle protette da sole.",
+          "trusted": "Toglie la conferma a dispositivi protetti da soli, per esempio uno script innocuo. Aprire una serratura la chiede comunque."
+        }
+      },
+      "voice": {
+        "title": "Voce",
+        "description": "Lascia vuoto: sceglie da sola il meglio che hai (Home Assistant Cloud, Whisper/Piper, oppure Gemini con la tua chiave).",
+        "data": {
+          "stt_engine": "Chi ascolta",
+          "tts_engine": "Chi parla",
+          "voice": "Voce Gemini",
+          "preferred": "Usala come assistente principale di Home Assistant"
+        },
+        "data_description": {
+          "voice": "Vale quando a parlare è Gemini.",
+          "preferred": "Vale anche per altoparlanti, orologi e per il tasto Assist."
+        }
+      },
+      "tablet": {
+        "title": "Tablet condiviso",
+        "description": "Per un tablet a muro usato da tutti. Scegli qui il suo utente di Home Assistant: la chat riparte pulita e **chiede chi sta parlando**.\n\nCon l'add-on facoltativo **Casa AI - Voices** riconosce le persone dalla voce, senza chiedere: ognuno la registra una volta dal pulsante *Voci*.\n\nSe non hai un tablet così, vai avanti.",
+        "data": {
+          "shared_tablets": "Utenti dei tablet condivisi",
+          "voice_id_url": "Indirizzo del riconoscimento voci (di solito vuoto)"
+        },
+        "data_description": {
+          "voice_id_url": "L'add-on viene trovato da solo. Serve solo se gira su un altro computer."
+        }
+      },
+      "look": {
+        "title": "Aspetto",
+        "description": "La card si installa da sola. Qui scegli dove farla comparire.",
+        "data": {
+          "sidebar_panel": "Mostra la chat nella barra laterale",
+          "quick_commands": "Comandi semplici istantanei, senza AI",
+          "internet": "Cerca anche su internet",
+          "dashboard": "Metti la card su questa dashboard"
+        },
+        "data_description": {
+          "quick_commands": "\"Accendi la luce della cucina\" parte subito, anche a quota finita.",
+          "internet": "Notizie, Wikipedia e meteo di altre città.",
+          "dashboard": "Aggiunge la card in fondo alla prima pagina. Se poi la togli, non torna."
+        }
+      },
+      "reconfigure": {
+        "title": "Cambia le chiavi",
+        "description": "Scrivi solo le chiavi da cambiare: quelle lasciate vuote restano come sono. Un trattino (-) ne elimina una.",
+        "data": {
+          "gemini_key": "Chiave Google Gemini (consigliata, gratis)",
+          "groq_key": "Chiave Groq (facoltativa, gratis)",
+          "openrouter_key": "Chiave OpenRouter (facoltativa, gratis)",
+          "custom_url": "Server personale: indirizzo (facoltativo)",
+          "custom_key": "Server personale: chiave",
+          "custom_model": "Server personale: modello"
+        },
+        "data_description": {
+          "gemini_key": "Si crea in un minuto con un account Google: [apri AI Studio]({gemini_url}). Con questa sola chiave funzionano chat, ascolto e voce.",
+          "groq_key": "Di riserva, molto veloce: [prendi la chiave]({groq_url}).",
+          "openrouter_key": "Di riserva, usa solo i modelli gratuiti: [prendi la chiave]({openrouter_url}).",
+          "custom_url": "Per Ollama, LM Studio, OpenAI, Mistral... Indirizzo compatibile OpenAI che di solito finisce con /v1. Esempio: {example_url}",
+          "custom_model": "Esempio: qwen3:8b. Deve saper usare gli strumenti (tools)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "La chiave non è più valida",
+        "description": "Scrivi solo le chiavi da cambiare: quelle lasciate vuote restano come sono. Un trattino (-) ne elimina una.",
+        "data": {
+          "gemini_key": "Chiave Google Gemini (consigliata, gratis)",
+          "groq_key": "Chiave Groq (facoltativa, gratis)",
+          "openrouter_key": "Chiave OpenRouter (facoltativa, gratis)",
+          "custom_url": "Server personale: indirizzo (facoltativo)",
+          "custom_key": "Server personale: chiave",
+          "custom_model": "Server personale: modello"
+        },
+        "data_description": {
+          "gemini_key": "Si crea in un minuto con un account Google: [apri AI Studio]({gemini_url}). Con questa sola chiave funzionano chat, ascolto e voce.",
+          "groq_key": "Di riserva, molto veloce: [prendi la chiave]({groq_url}).",
+          "openrouter_key": "Di riserva, usa solo i modelli gratuiti: [prendi la chiave]({openrouter_url}).",
+          "custom_url": "Per Ollama, LM Studio, OpenAI, Mistral... Indirizzo compatibile OpenAI che di solito finisce con /v1. Esempio: {example_url}",
+          "custom_model": "Esempio: qwen3:8b. Deve saper usare gli strumenti (tools)."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Chiave non valida",
+      "cannot_connect": "Non riesco a collegarmi, riprova",
+      "no_key": "Inserisci almeno una chiave",
+      "bad_url": "L'indirizzo deve iniziare con http o https",
+      "model_missing": "Scrivi il nome del modello",
+      "nothing_chosen": "Scegli almeno una stanza o un'entità"
+    },
+    "abort": {
+      "reconfigure_successful": "Chiavi aggiornate",
+      "reauth_successful": "Chiavi aggiornate",
+      "single_instance_allowed": "Casa AI è già installata"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Casa AI",
+        "description": "Cosa vuoi cambiare? Per le chiavi usa ⋮ → Riconfigura.",
+        "menu_options": {
+          "house": "Nome, persone e regole della casa",
+          "devices": "Dispositivi e conferme",
+          "voice": "Voce",
+          "tablet": "Tablet condiviso e voci",
+          "look": "Aspetto e dashboard",
+          "memory": "Memoria",
+          "advanced": "Avanzate"
+        }
+      },
+      "house": {
+        "title": "La tua casa",
+        "description": "Qui decidi come si comporta. Puoi lasciare vuoto e cambiare tutto dopo, quando vuoi, da **Opzioni**.",
+        "data": {
+          "assistant_name": "Nome dell'assistente",
+          "persona": "Carattere",
+          "people": "Chi vive in casa",
+          "rules": "Regole della casa"
+        },
+        "data_description": {
+          "assistant_name": "È anche il nome nella barra laterale.",
+          "persona": "Esempio: simpatica e gentile, dai del tu, risposte molto brevi.",
+          "people": "Una persona per riga. Esempio: Anna, la mamma. Se il nome è uguale a quello dell'utente di Home Assistant, sa chi le sta parlando.",
+          "rules": "Una regola per riga. Esempi: \"Di notte non accendere le luci oltre il 30%\" · \"Quando dico buonanotte spegni tutte le luci e chiudi le tapparelle\" · \"Il consumo della casa è sensor.consumo_casa\"."
+        }
+      },
+      "devices": {
+        "title": "Dispositivi",
+        "description": "Scegli cosa può vedere e comandare. Queste regole le fa rispettare il programma: l'AI non può aggirarle.\n\nSerrature, cancelli, garage, allarmi, script, pulsanti, forni, caldaie e simili **chiedono sempre conferma**, anche se non li elenchi.",
+        "data": {
+          "access_mode": "Cosa può usare",
+          "areas": "Stanze (solo per \"Scelgo io\")",
+          "include": "Aggiungi queste entità",
+          "exclude": "Nascondi queste entità",
+          "read_only": "Solo lettura",
+          "confirm": "Chiedi sempre conferma",
+          "trusted": "Non chiedere conferma"
+        },
+        "data_description": {
+          "include": "Con \"Scelgo io\" sono visibili solo le stanze e le entità indicate qui.",
+          "exclude": "L'AI non sa nemmeno che esistono.",
+          "read_only": "Può dirti lo stato ma non comandarle.",
+          "confirm": "In più rispetto a quelle protette da sole.",
+          "trusted": "Toglie la conferma a dispositivi protetti da soli, per esempio uno script innocuo. Aprire una serratura la chiede comunque."
+        }
+      },
+      "voice": {
+        "title": "Voce",
+        "description": "Lascia vuoto: sceglie da sola il meglio che hai (Home Assistant Cloud, Whisper/Piper, oppure Gemini con la tua chiave).",
+        "data": {
+          "stt_engine": "Chi ascolta",
+          "tts_engine": "Chi parla",
+          "voice": "Voce Gemini",
+          "preferred": "Usala come assistente principale di Home Assistant"
+        },
+        "data_description": {
+          "voice": "Vale quando a parlare è Gemini.",
+          "preferred": "Vale anche per altoparlanti, orologi e per il tasto Assist."
+        }
+      },
+      "tablet": {
+        "title": "Tablet condiviso",
+        "description": "Per un tablet a muro usato da tutti. Scegli qui il suo utente di Home Assistant: la chat riparte pulita e **chiede chi sta parlando**.\n\nCon l'add-on facoltativo **Casa AI - Voices** riconosce le persone dalla voce, senza chiedere: ognuno la registra una volta dal pulsante *Voci*.\n\nSe non hai un tablet così, vai avanti.",
+        "data": {
+          "shared_tablets": "Utenti dei tablet condivisi",
+          "voice_id_url": "Indirizzo del riconoscimento voci (di solito vuoto)"
+        },
+        "data_description": {
+          "voice_id_url": "L'add-on viene trovato da solo. Serve solo se gira su un altro computer."
+        }
+      },
+      "look": {
+        "title": "Aspetto",
+        "description": "La card si installa da sola. Qui scegli dove farla comparire.",
+        "data": {
+          "sidebar_panel": "Mostra la chat nella barra laterale",
+          "quick_commands": "Comandi semplici istantanei, senza AI",
+          "internet": "Cerca anche su internet",
+          "dashboard": "Metti la card su questa dashboard"
+        },
+        "data_description": {
+          "quick_commands": "\"Accendi la luce della cucina\" parte subito, anche a quota finita.",
+          "internet": "Notizie, Wikipedia e meteo di altre città.",
+          "dashboard": "Aggiunge la card in fondo alla prima pagina. Se poi la togli, non torna."
+        }
+      },
+      "memory": {
+        "title": "Memoria",
+        "description": "Quello che le avete detto di ricordare, una cosa per riga. Puoi correggere o cancellare.",
+        "data": {
+          "notes": "Ricordi"
+        }
+      },
+      "advanced": {
+        "title": "Avanzate",
+        "description": "Di solito non serve toccare niente.",
+        "data": {
+          "models": "Modelli a mano",
+          "snapshot_limit": "Entità mandate all'AI a ogni domanda"
+        },
+        "data_description": {
+          "models": "Uno per riga, nell'ordine in cui provarli, per esempio:\ngemini: gemini-2.5-flash\ngroq: openai/gpt-oss-120b\nVuoto = scelta automatica.",
+          "snapshot_limit": "Meno entità = meno quota consumata. Le altre le cerca quando servono."
+        }
+      }
+    },
+    "error": {
+      "nothing_chosen": "Scegli almeno una stanza o un'entità"
+    },
+    "abort": {
+      "not_loaded": "Casa AI non è attiva in questo momento"
+    }
+  },
+  "selector": {
+    "access_mode": {
+      "options": {
+        "assist": "Le entità già esposte ad Assist (consigliato)",
+        "all": "Tutta la casa",
+        "manual": "Scelgo io stanze ed entità"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "model": {
+        "name": "AI in uso"
+      }
+    },
+    "stt": {
+      "stt": {
+        "name": "Ascolto"
+      }
+    },
+    "tts": {
+      "tts": {
+        "name": "Voce"
+      }
+    }
+  }
+}

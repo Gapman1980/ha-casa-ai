@@ -1,0 +1,14 @@
+name: "💡 Idea / Feature request"
+description: Una funzione in più / Something new
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Cosa ti piacerebbe / What would you like
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Note

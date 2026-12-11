@@ -1,0 +1,296 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "The AI keys",
+        "description": "**At least one key** is needed: it is the only mandatory thing. With several keys, when one AI is busy the next one answers.\n\nThe keys stay inside your Home Assistant.",
+        "data": {
+          "gemini_key": "Google Gemini key (recommended, free)",
+          "groq_key": "Groq key (optional, free)",
+          "openrouter_key": "OpenRouter key (optional, free)",
+          "custom_url": "Own server: address (optional)",
+          "custom_key": "Own server: key",
+          "custom_model": "Own server: model"
+        },
+        "data_description": {
+          "gemini_key": "One minute with a Google account: [open AI Studio]({gemini_url}). This single key is enough for chat, listening and voice.",
+          "groq_key": "Backup, very fast: [get the key]({groq_url}).",
+          "openrouter_key": "Backup, only free models are used: [get the key]({openrouter_url}).",
+          "custom_url": "For Ollama, LM Studio, OpenAI, Mistral... OpenAI compatible address, usually ending in /v1. Example: {example_url}",
+          "custom_model": "Example: qwen3:8b. It must support tools."
+        }
+      },
+      "house": {
+        "title": "Your home",
+        "description": "How it behaves. You can leave this empty and change everything later from **Options**.",
+        "data": {
+          "assistant_name": "Assistant name",
+          "persona": "Character",
+          "people": "Who lives here",
+          "rules": "House rules"
+        },
+        "data_description": {
+          "assistant_name": "Also used as the name in the sidebar.",
+          "persona": "Example: friendly and kind, very short answers.",
+          "people": "One person per line. Example: Anna, the mother. When the name matches the Home Assistant user, it knows who is talking.",
+          "rules": "One rule per line. Examples: \"At night never set the lights above 30%\" · \"When I say good night turn off all lights and close the shutters\" · \"The consumption of the house is sensor.home_power\"."
+        }
+      },
+      "devices": {
+        "title": "Devices",
+        "description": "What it may see and operate. These rules are enforced by code: the AI cannot get around them.\n\nLocks, gates, garage doors, alarms, scripts, buttons, ovens, boilers and the like **always ask for confirmation**, even when you do not list them.",
+        "data": {
+          "access_mode": "What it may use",
+          "areas": "Rooms (only for \"I choose\")",
+          "include": "Add these entities",
+          "exclude": "Hide these entities",
+          "read_only": "Read only",
+          "confirm": "Always ask for confirmation",
+          "trusted": "Never ask for confirmation"
+        },
+        "data_description": {
+          "include": "With \"I choose\" only the rooms and entities listed here are visible.",
+          "exclude": "The AI does not even know they exist.",
+          "read_only": "It can tell the state but not operate them.",
+          "confirm": "In addition to the ones protected by default.",
+          "trusted": "Removes the confirmation from protected devices, for example a harmless script. Opening a lock always asks."
+        }
+      },
+      "voice": {
+        "title": "Voice",
+        "description": "Leave empty: it picks the best you have (Home Assistant Cloud, Whisper/Piper, or Gemini with your key).",
+        "data": {
+          "stt_engine": "Who listens",
+          "tts_engine": "Who speaks",
+          "voice": "Gemini voice",
+          "preferred": "Use it as the main Home Assistant assistant"
+        },
+        "data_description": {
+          "voice": "Used when Gemini is speaking.",
+          "preferred": "Also for satellites, watches and the Assist button."
+        }
+      },
+      "tablet": {
+        "title": "Shared tablet",
+        "description": "For a wall tablet used by everybody. Choose its Home Assistant user: the chat starts clean and **asks who is talking**.\n\nWith the optional **Casa AI - Voices** add-on it recognises people by voice, without asking: everyone records it once with the *Voices* button.\n\nIf you have no such tablet, go on.",
+        "data": {
+          "shared_tablets": "Users of the shared tablets",
+          "voice_id_url": "Voice recognition address (usually empty)"
+        },
+        "data_description": {
+          "voice_id_url": "The add-on is found automatically. Only needed when it runs on another computer."
+        }
+      },
+      "look": {
+        "title": "Appearance",
+        "description": "The card installs itself. Here you choose where to show it.",
+        "data": {
+          "sidebar_panel": "Show the chat in the sidebar",
+          "quick_commands": "Instant simple commands, without AI",
+          "internet": "Search the internet too",
+          "dashboard": "Put the card on this dashboard"
+        },
+        "data_description": {
+          "quick_commands": "\"Turn on the kitchen light\" runs at once, even with no quota left.",
+          "internet": "News, Wikipedia and weather of other towns.",
+          "dashboard": "Adds the card at the end of the first page. If you remove it, it stays removed."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the keys",
+        "description": "Type only the keys you want to change: the empty ones stay as they are. A dash (-) deletes one.",
+        "data": {
+          "gemini_key": "Google Gemini key (recommended, free)",
+          "groq_key": "Groq key (optional, free)",
+          "openrouter_key": "OpenRouter key (optional, free)",
+          "custom_url": "Own server: address (optional)",
+          "custom_key": "Own server: key",
+          "custom_model": "Own server: model"
+        },
+        "data_description": {
+          "gemini_key": "One minute with a Google account: [open AI Studio]({gemini_url}). This single key is enough for chat, listening and voice.",
+          "groq_key": "Backup, very fast: [get the key]({groq_url}).",
+          "openrouter_key": "Backup, only free models are used: [get the key]({openrouter_url}).",
+          "custom_url": "For Ollama, LM Studio, OpenAI, Mistral... OpenAI compatible address, usually ending in /v1. Example: {example_url}",
+          "custom_model": "Example: qwen3:8b. It must support tools."
+        }
+      },
+      "reauth_confirm": {
+        "title": "The key is no longer valid",
+        "description": "Type only the keys you want to change: the empty ones stay as they are. A dash (-) deletes one.",
+        "data": {
+          "gemini_key": "Google Gemini key (recommended, free)",
+          "groq_key": "Groq key (optional, free)",
+          "openrouter_key": "OpenRouter key (optional, free)",
+          "custom_url": "Own server: address (optional)",
+          "custom_key": "Own server: key",
+          "custom_model": "Own server: model"
+        },
+        "data_description": {
+          "gemini_key": "One minute with a Google account: [open AI Studio]({gemini_url}). This single key is enough for chat, listening and voice.",
+          "groq_key": "Backup, very fast: [get the key]({groq_url}).",
+          "openrouter_key": "Backup, only free models are used: [get the key]({openrouter_url}).",
+          "custom_url": "For Ollama, LM Studio, OpenAI, Mistral... OpenAI compatible address, usually ending in /v1. Example: {example_url}",
+          "custom_model": "Example: qwen3:8b. It must support tools."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid key",
+      "cannot_connect": "Cannot connect, try again",
+      "no_key": "Enter at least one key",
+      "bad_url": "The address must start with http or https",
+      "model_missing": "Enter the model name",
+      "nothing_chosen": "Choose at least one room or entity"
+    },
+    "abort": {
+      "reconfigure_successful": "Keys updated",
+      "reauth_successful": "Keys updated",
+      "single_instance_allowed": "Casa AI is already installed"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Casa AI",
+        "description": "What do you want to change? For the keys use ⋮ → Reconfigure.",
+        "menu_options": {
+          "house": "Name, people and house rules",
+          "devices": "Devices and confirmations",
+          "voice": "Voice",
+          "tablet": "Shared tablet and voices",
+          "look": "Appearance and dashboard",
+          "memory": "Memory",
+          "advanced": "Advanced"
+        }
+      },
+      "house": {
+        "title": "Your home",
+        "description": "How it behaves. You can leave this empty and change everything later from **Options**.",
+        "data": {
+          "assistant_name": "Assistant name",
+          "persona": "Character",
+          "people": "Who lives here",
+          "rules": "House rules"
+        },
+        "data_description": {
+          "assistant_name": "Also used as the name in the sidebar.",
+          "persona": "Example: friendly and kind, very short answers.",
+          "people": "One person per line. Example: Anna, the mother. When the name matches the Home Assistant user, it knows who is talking.",
+          "rules": "One rule per line. Examples: \"At night never set the lights above 30%\" · \"When I say good night turn off all lights and close the shutters\" · \"The consumption of the house is sensor.home_power\"."
+        }
+      },
+      "devices": {
+        "title": "Devices",
+        "description": "What it may see and operate. These rules are enforced by code: the AI cannot get around them.\n\nLocks, gates, garage doors, alarms, scripts, buttons, ovens, boilers and the like **always ask for confirmation**, even when you do not list them.",
+        "data": {
+          "access_mode": "What it may use",
+          "areas": "Rooms (only for \"I choose\")",
+          "include": "Add these entities",
+          "exclude": "Hide these entities",
+          "read_only": "Read only",
+          "confirm": "Always ask for confirmation",
+          "trusted": "Never ask for confirmation"
+        },
+        "data_description": {
+          "include": "With \"I choose\" only the rooms and entities listed here are visible.",
+          "exclude": "The AI does not even know they exist.",
+          "read_only": "It can tell the state but not operate them.",
+          "confirm": "In addition to the ones protected by default.",
+          "trusted": "Removes the confirmation from protected devices, for example a harmless script. Opening a lock always asks."
+        }
+      },
+      "voice": {
+        "title": "Voice",
+        "description": "Leave empty: it picks the best you have (Home Assistant Cloud, Whisper/Piper, or Gemini with your key).",
+        "data": {
+          "stt_engine": "Who listens",
+          "tts_engine": "Who speaks",
+          "voice": "Gemini voice",
+          "preferred": "Use it as the main Home Assistant assistant"
+        },
+        "data_description": {
+          "voice": "Used when Gemini is speaking.",
+          "preferred": "Also for satellites, watches and the Assist button."
+        }
+      },
+      "tablet": {
+        "title": "Shared tablet",
+        "description": "For a wall tablet used by everybody. Choose its Home Assistant user: the chat starts clean and **asks who is talking**.\n\nWith the optional **Casa AI - Voices** add-on it recognises people by voice, without asking: everyone records it once with the *Voices* button.\n\nIf you have no such tablet, go on.",
+        "data": {
+          "shared_tablets": "Users of the shared tablets",
+          "voice_id_url": "Voice recognition address (usually empty)"
+        },
+        "data_description": {
+          "voice_id_url": "The add-on is found automatically. Only needed when it runs on another computer."
+        }
+      },
+      "look": {
+        "title": "Appearance",
+        "description": "The card installs itself. Here you choose where to show it.",
+        "data": {
+          "sidebar_panel": "Show the chat in the sidebar",
+          "quick_commands": "Instant simple commands, without AI",
+          "internet": "Search the internet too",
+          "dashboard": "Put the card on this dashboard"
+        },
+        "data_description": {
+          "quick_commands": "\"Turn on the kitchen light\" runs at once, even with no quota left.",
+          "internet": "News, Wikipedia and weather of other towns.",
+          "dashboard": "Adds the card at the end of the first page. If you remove it, it stays removed."
+        }
+      },
+      "memory": {
+        "title": "Memory",
+        "description": "What you asked it to remember, one thing per line. You can edit or delete.",
+        "data": {
+          "notes": "Notes"
+        }
+      },
+      "advanced": {
+        "title": "Advanced",
+        "description": "Usually nothing to change here.",
+        "data": {
+          "models": "Manual models",
+          "snapshot_limit": "Entities sent to the AI at every question"
+        },
+        "data_description": {
+          "models": "One per line, in the order to try them, for example:\ngemini: gemini-2.5-flash\ngroq: openai/gpt-oss-120b\nEmpty = automatic choice.",
+          "snapshot_limit": "Fewer entities = less quota used. The others are searched when needed."
+        }
+      }
+    },
+    "error": {
+      "nothing_chosen": "Choose at least one room or entity"
+    },
+    "abort": {
+      "not_loaded": "Casa AI is not running right now"
+    }
+  },
+  "selector": {
+    "access_mode": {
+      "options": {
+        "assist": "The entities already exposed to Assist (recommended)",
+        "all": "The whole house",
+        "manual": "I choose rooms and entities"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "model": {
+        "name": "AI in use"
+      }
+    },
+    "stt": {
+      "stt": {
+        "name": "Listening"
+      }
+    },
+    "tts": {
+      "tts": {
+        "name": "Voice"
+      }
+    }
+  }
+}

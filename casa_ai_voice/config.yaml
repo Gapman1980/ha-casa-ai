@@ -1,0 +1,17 @@
+name: Casa AI - Voices
+version: "1.0.0"
+slug: casa_ai_voice
+description: Optional for Casa AI - recognises who is talking on a shared tablet. Everything stays at home.
+url: https://github.com/Gapman1980/ha-casa-ai
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+options:
+  threshold: 0.5
+  margin: 0.08
+schema:
+  threshold: float(0.2,0.95)
+  margin: float(0,0.5)

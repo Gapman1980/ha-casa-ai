@@ -1,0 +1,58 @@
+# Esempi per Casa AI / Examples for Casa AI
+# Cambia notify.mobile_app_telefono e le entità con le tue / replace with your own.
+
+# 1. Buongiorno: il riassunto della giornata sul telefono
+- alias: "Casa AI - Buongiorno"
+  triggers:
+    - trigger: time
+      at: "07:30:00"
+  actions:
+    - action: conversation.process
+      data:
+        agent_id: conversation.casa_ai
+        language: it
+        text: "Dammi il buongiorno in tre frasi: meteo di oggi, impegni sul calendario e se c'è qualcosa di strano in casa."
+      response_variable: risposta
+    - action: notify.mobile_app_telefono
+      data:
+        title: "☀️ Buongiorno"
+        message: "{{ risposta.response.speech.plain.speech }}"
+
+# 2. Ultimo che esce: controllo della casa
+- alias: "Casa AI - Siamo usciti tutti"
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      below: 1
+  actions:
+    - action: conversation.process
+      data:
+        agent_id: conversation.casa_ai
+        language: it
+        text: "Siamo usciti tutti. Elenca luci accese, finestre aperte e clima acceso. Non comandare niente."
+      response_variable: risposta
+    - action: notify.mobile_app_telefono
+      data:
+        title: "🏠 Prima di andare"
+        message: "{{ risposta.response.speech.plain.speech }}"
+
+# 3. Avviso scritto con parole ogni volta diverse, letto da un altoparlante
+- alias: "Casa AI - Lavatrice finita"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.lavatrice
+      from: "on"
+      to: "off"
+  actions:
+    - action: conversation.process
+      data:
+        agent_id: conversation.casa_ai
+        language: it
+        text: "Di' in una frase simpatica che la lavatrice ha finito."
+      response_variable: risposta
+    - action: tts.speak
+      target:
+        entity_id: tts.casa_ai_voce   # in inglese / in English: tts.casa_ai_voice
+      data:
+        media_player_entity_id: media_player.soggiorno
+        message: "{{ risposta.response.speech.plain.speech }}"
